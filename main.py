@@ -1,18 +1,21 @@
 import os
 
 TEXT = (
-    "At 7:04 I slid a rent increase under your pillow: staying costs one snooze, "
-    "leaving costs the cold floor, and you already signed by drooling on the contract."
+    "I tried to get up at 7:03, but my bed called three witnesses"
+    "—the blanket, the warm dent, and my left sock—and all three "
+    "testified I was comfortable."
 )
 
 
 def main():
-    assert 1 <= len(TEXT) <= 280, len(TEXT)
-    assert "\n" not in TEXT and "  " not in TEXT
+    assert 1 <= len(TEXT) <= 280, "entry outside 1-280 gate"
+    assert "\n" not in TEXT and "  " not in TEXT, "entry must be one clean line"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(TEXT)
+    print(len(TEXT))
 
 
 if __name__ == "__main__":
